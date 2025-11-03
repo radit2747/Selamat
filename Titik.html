@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadiah Ulang Tahun 🎁</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #fff3f8, #ffe0ec);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  .gift-box {
+    width: 150px;
+    height: 150px;
+    background: #ff4d6d;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease;
+  }
+
+  .gift-box:hover {
+    transform: scale(1.05);
+  }
+
+  .lid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 40px;
+    background: #e63956;
+    border-radius: 12px 12px 0 0;
+    transition: transform 0.5s ease;
+    transform-origin: top center;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 0;
+    left: 68px;
+    width: 14px;
+    height: 150px;
+    background: #fff;
+    border-radius: 4px;
+  }
+
+  .message {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-size: 20px;
+    font-weight: bold;
+    color: #e63956;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    text-align: center;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 24px;
+    opacity: 0;
+    animation: floatUp 2s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(0.6); opacity: 1;}
+    100% {transform: translateY(-150px) scale(1.2); opacity: 0;}
+  }
+
+  /* efek muncul */
+  .open .lid {
+    transform: rotateX(150deg);
+  }
+
+  .open .message {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="gift-box" id="gift">
+    <div class="lid"></div>
+    <div class="ribbon"></div>
+    <div class="message" id="msg">🎉 Selamat Ulang Tahun Indrii datukramat  Sayangkuuuuuu
+    "semoga tong dua tetap mo sama sama yaaa synggg"🥳🥳🥳😘😘😘😘❤❤❤❤❤❤😘😘😘😘😘😘😘😘😘😘😘🤍🤍🤍🤍🤍🤍🤍😘😘😘😘😘😘😘🤍🤍🤍🤍🤍</div>
+  </div>
+
+<script>
+  const gift = document.getElementById("gift");
+  const msg = document.getElementById("msg");
+
+  gift.addEventListener("click", () => {
+    gift.classList.add("open");
+
+    // munculkan hati terbang
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = 50 + (Math.random() * 100 - 50) + "%";
+      heart.style.top = "50%";
+      heart.style.animationDelay = (Math.random() * 0.8) + "s";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  });
+</script>
+</body>
+</html>
